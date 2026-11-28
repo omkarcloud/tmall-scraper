@@ -1,0 +1,56 @@
+
+<a id="a-link"></a>
+<script charset="utf-8" src="https://g.alicdn.com/mtb/lib-windvane/3.0.6/windvane.js" crossorigin></script>
+<script src="https://image.uc.cn/s/uae/g/6h/node/uc-cn-jssdk/prod/2.8.54/jssdk_cn.js" crossorigin></script>
+<script>
+  localStorage.x5referer = window.location.href;
+  var link = document.getElementById("a-link");
+  var isMobile = navigator.userAgent.match(/.*(iPhone|iPad|Android|ios|SymbianOS|Windows Phone).*/i);
+  var isHarmony = navigator.userAgent.match(/ArkWeb/i);
+  var isQwen = navigator.userAgent.match(/AliApp\(tongyi\/[^)]+\)/i);
+  var host = (isMobile || isHarmony) ? "https://login.m.taobao.com/havanaone/login/login.htm?bizEntrance=taobao_oversea_h5&bizName=taobao&locale=zh_CN&from=sm&ttid=h5@iframe&redirectURL=" : "https://login.m.taobao.com/havanaone/login/login.htm?bizEntrance=taobao_oversea_h5&bizName=taobao&locale=zh_CN&redirectURL=";
+  try {
+	var hostValue = window.location.host;
+	var parts = hostValue && hostValue.split('.');
+	var exp = new Date();
+	var maxAge = -100;
+	exp.setTime(exp.getTime() + maxAge);
+	var cookie = 'x5secdata=;maxAge=' + maxAge + ';expires=' + exp.toUTCString() + ';path=/;domain=.' + parts.slice(-2).join('.') + ';';
+	document.cookie = cookie;
+	document.cookie = cookie + 'Secure;SameSite=None';
+  } catch(e) {}
+  var jump = "https%3a%2f%2fwww.taobao.com:443/list/dianpu/71955116.htm%2F_____tmd_____%2Fpage%2Flogin_jump%3Frand%3DS3WxGHAgAt756EpznwfNzJq2AFA2qBNla3j6EINUS8We9dazM_iKElp8DwVSHZUevpC41Bx7RzivXIj9RnZgdg%26_lgt_%3Da7d390cb67c7e2cff416ff738a56286e___259557___b4f158bee847269a5c4a6422a5cecfd7___1b66fe7fa366d2d0a1e7ee34e9cc325c57ac4719de85d8d62e16a144744ac0044947a01f65db828f5a70cc62d4f5a53c3faf81fbc3eb96d746f5cfb4ae605e58c35c7f7fb3a7518b57ada32a7dd5331c3324f4eeb0c568ee25b866619f48bfbe09860e9130464305259fde34b7be69a7d4a0f9a7e614431941364314b4eccc932bdbea40928d7208356ade030d07473d283985626ba75b9410ee8ca804b2088b%26uuid%3Da7d390cb67c7e2cff416ff738a56286e";
+  link.href = host + jump;
+  if (isQwen && window.ucapi) {
+  	window.ucapi.invoke("biz.uccTrustLogin", {
+        "site":"taobao",
+  		"h5Only": "1"
+    });
+  } else if (window.themis && window.WindVane && !isHarmony) {
+    window.WindVane.call('aluWVJSBridge', 'sdkLogin', {}, function(e) {
+  		window.addEventListener('pageshow', function(event) {
+        	if (event.persisted) {
+  				localStorage.x5referer = "";
+          		window.location.reload();
+        	}
+        });
+  		window.location.href = decodeURIComponent(jump);
+  	}, function(e) {
+  		console.log(e);
+  		history.go(-1);
+		setTimeout(function(){
+  			window.WindVane.call('WebAppInterface', 'pop', {}, function(e) {
+            }, function (e) {});
+  		}, 100);
+  	});
+  } else {
+  	link.click();
+  }
+ window._config_ = {
+   "action": "login",
+   "url": "https://login.m.taobao.com/havanaone/login/login.htm?bizEntrance=taobao_oversea_h5&bizName=taobao&locale=zh_CN&style=mini&newMini2=true&from=sm&full_redirect=false&redirectURL=https%3a%2f%2fwww.taobao.com:443/list/dianpu/71955116.htm%2F_____tmd_____%2Fpage%2Fclose_iframe_page%3Frand%3DS3WxGHAgAt756EpznwfNzJq2AFA2qBNla3j6EINUS8We9dazM_iKElp8DwVSHZUevpC41Bx7RzivXIj9RnZgdg%26uuid%3Da7d390cb67c7e2cff416ff738a56286e%26_lgt_%3Da7d390cb67c7e2cff416ff738a56286e___259557___b4f158bee847269a5c4a6422a5cecfd7___1b66fe7fa366d2d0a1e7ee34e9cc325c57ac4719de85d8d62e16a144744ac0044947a01f65db828f5a70cc62d4f5a53c3faf81fbc3eb96d746f5cfb4ae605e58c35c7f7fb3a7518b57ada32a7dd5331c3324f4eeb0c568ee25b866619f48bfbe09860e9130464305259fde34b7be69a7d4a0f9a7e614431941364314b4eccc932bdbea40928d7208356ade030d07473d283985626ba75b9410ee8ca804b2088b",
+   "h5url": "https://login.m.taobao.com/havanaone/login/login.htm?bizEntrance=taobao_oversea_h5&bizName=taobao&locale=zh_CN&from=sm&ttid=h5@iframe&redirectURL=https%3a%2f%2fwww.taobao.com:443/list/dianpu/71955116.htm%2F_____tmd_____%2Fpage%2Fclose_iframe_page%3Frand%3DS3WxGHAgAt756EpznwfNzJq2AFA2qBNla3j6EINUS8We9dazM_iKElp8DwVSHZUevpC41Bx7RzivXIj9RnZgdg%26uuid%3Da7d390cb67c7e2cff416ff738a56286e%26_lgt_%3Da7d390cb67c7e2cff416ff738a56286e___259557___b4f158bee847269a5c4a6422a5cecfd7___1b66fe7fa366d2d0a1e7ee34e9cc325c57ac4719de85d8d62e16a144744ac0044947a01f65db828f5a70cc62d4f5a53c3faf81fbc3eb96d746f5cfb4ae605e58c35c7f7fb3a7518b57ada32a7dd5331c3324f4eeb0c568ee25b866619f48bfbe09860e9130464305259fde34b7be69a7d4a0f9a7e614431941364314b4eccc932bdbea40928d7208356ade030d07473d283985626ba75b9410ee8ca804b2088b",
+   "dialogSize": {"width": "", "height": ""}
+};
+</script>
+<!--rgv587_flag:sm-->
