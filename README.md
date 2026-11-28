@@ -5,7 +5,7 @@ Tmall Scraper is a **free and open-source** scraper that gets you **unlimited** 
 ## ✨ What Can I Get?
 
 - 🛒 **Full details of any Tmall product — 76,000+ necklaces alone** — full title, price, pictures, description images, category path, payment methods, latest review, review tags, saves and the shop's scores
-- 🔍 **The top 20 for any keyword, sorted 6 ways** — price in CNY, HKD & TWD, promotion, selling points, shop rating, saves and feedback counts, plus brand and property filters
+- 🔍 **Tmall's top 20 for a keyword, sorted 6 ways** — price in CNY, HKD & TWD, promotion, selling points, shop rating, saves and feedback counts, plus the brands and properties Tmall lists for it
 - 🏬 **Any Tmall store — Xiaomi's has 52M+ followers** — logo, location, years on Tmall, exact scores against the industry, business licence and its first 60 products (Pandora's official store lists 763)
 - 📈 **Saves & feedback for 50 products in one call** — plus what Tmall's own search box suggests, 10 suggestions per keyword
 
